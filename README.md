@@ -27,7 +27,12 @@ On Colab: clone the repo, `%cd flowers-assistant`, then `pip install -r requirem
 
 ## Data pipeline (`flowers_data.py`)
 
-We use the **official split**: train 1,020 images (10 per class), val 1,020 (10 per class), test 6,149. Hyperparameters are chosen on `val`; `test` is used only once, for the final results.
+We use a stratified 70/15/15 split, saved in `split.csv`. It is the same for everyone:
+- `train`: 5,732 images
+- `val`: 1,228 images, to choose models and hyperparameters
+- `test`: 1,229 images, only for the final results
+
+Always use `get_split()`, do not split the data again in your notebook.
 
 ```python
 from flowers_data import get_split, load_image, to_tensor, CLASS_NAMES, set_seed

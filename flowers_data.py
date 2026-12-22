@@ -9,6 +9,7 @@ from pathlib import Path
 import random
 
 import numpy as np
+import pandas as pd
 import torch
 from PIL import Image
 from scipy.io import loadmat
@@ -19,6 +20,9 @@ SEED = 42
 
 # data/ is always next to this file
 DATA_DIR = Path(__file__).resolve().parent / "data"
+
+# train/val/test split (70/15/15), same for everyone
+SPLIT_FILE = Path(__file__).resolve().parent / "split.csv"
 
 # input size of the classifiers
 IMAGE_SIZE = 224
@@ -54,9 +58,6 @@ CLASS_NAMES = [
 ]
 NUM_CLASSES = len(CLASS_NAMES)
 
-# split names inside setid.mat
-SPLIT_KEYS = {"train": "trnid", "val": "valid", "test": "tstid"}
-
 
 # fix all the seeds, so every run gives the same results
 def set_seed(seed=SEED):
@@ -72,16 +73,21 @@ def download():
 
 # image paths and labels (0..101) of "train", "val" or "test"
 def get_split(split):
+    # stop if the name is wrong
+    if split not in ["train", "val", "test"]:
+        raise ValueError("split must be train, val or test")
+
     download()
     folder = DATA_DIR / "flowers-102"
 
     # labels in the file go from 1 to 102
     labels_file = loadmat(folder / "imagelabels.mat", squeeze_me=True)
-    all_labels = labels_file["labels"] - 1
+    all_labels = labels_file["labels"].astype(int) - 1
 
     # ids of the images in this split
-    split_file = loadmat(folder / "setid.mat", squeeze_me=True)
-    ids = split_file[SPLIT_KEYS[split]]
+    table = pd.read_csv(SPLIT_FILE)
+    rows = table[table["split"] == split]
+    ids = rows["image_id"].to_numpy()
 
     paths = []
     for i in ids:
