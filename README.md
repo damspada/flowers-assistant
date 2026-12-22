@@ -46,6 +46,21 @@ print(CLASS_NAMES[labels[0]])
 
 `preprocess` / `to_tensor` must be used for **every** classifier input (dataset images, uploaded images and generated images). Training augmentation goes on top of it.
 
+## ML baseline (`classify_ml.py`)
+
+SVM with colour, texture and shape features. It uses the same crop as `preprocess`, without normalisation. Training and results are in `notebooks/02_baseline_ml.ipynb`.
+
+```python
+from classify_ml import classify_ml
+
+result = classify_ml(image)             # path or PIL image
+print(result["label"], result["confidence"])
+```
+
+On the test set: accuracy 73.0%, macro F1 0.703, top-5 accuracy 88.6%.
+
+`confidence` can be used to say when the model is not sure: above 0.75 it is right in 95% of the test images, below 0.25 only in 22%.
+
 ## Interfaces between components
 
 - `classify_ml(image)`

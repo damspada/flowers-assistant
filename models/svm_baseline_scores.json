@@ -1,0 +1,7 @@
+{
+  "accuracy": 0.73,
+  "macro precision": 0.729,
+  "macro recall": 0.701,
+  "macro F1": 0.703,
+  "top-5 accuracy": 0.886
+}
