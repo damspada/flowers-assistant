@@ -61,6 +61,24 @@ On the test set: accuracy 73.0%, macro F1 0.703, top-5 accuracy 88.6%.
 
 `confidence` can be used to say when the model is not sure: above 0.75 it is right in 95% of the test images, below 0.25 only in 22%.
 
+## RAG: documents and index
+
+`knowledge_base/` has the documents where `ask_rag` will search: one for each flower, and two about the dataset and the classifiers. `build_index.py` divides them into short passages, turns the passages into vectors (embeddings) and saves them in a Chroma index.
+
+```bash
+pip install -r requirements.txt
+python build_index.py        # creates chroma_db/, run it again after every change in knowledge_base/
+```
+
+### Knowledge base
+
+- One document for each class, with texts from Wikipedia (CC BY-SA 4.0), downloaded by `build_knowledge_base.py`. The page of each class was chosen by looking at its photos.
+- `classes.csv`: plant, family, number of images and notes about the label.
+- `similar_flowers.csv`: differences between flowers that look alike. Add here the pairs that our classifiers confuse.
+- `dataset.md` and `classifiers.md`: information about the project. Update `classifiers.md` if a classifier changes.
+
+In 4 classes the photos show a different plant from the label: `watercress` (garden nasturtium), `ball moss` (*Wallisia cyanea*), `pelargonium` (*Alyogyne huegelii*) and `orange dahlia` (*Tithonia rotundifolia*). Their documents are about the plant in the photos.
+
 ## Interfaces between components
 
 - `classify_ml(image)`

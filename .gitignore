@@ -11,3 +11,6 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 .env
+
+# index of the RAG (created by build_index.py)
+chroma_db/
