@@ -3,10 +3,10 @@
 import re
 import sys
 
-import chromadb
-import ollama
+from langchain_ollama import ChatOllama
+from ollama import ResponseError
 
-from build_index import COLLECTION_NAME, GENERAL, INDEX_DIR, NUMBERS, build_index, load_embedding_model
+from build_index import GENERAL, NUMBERS, build_index, open_index
 from flowers_data import CLASS_NAMES, SEED
 
 # small model, it also works on a laptop with 8 GB of memory
@@ -63,20 +63,24 @@ Passages:
 Question: {question}
 Answer:"""
 
-# they are loaded only once, at the first question
-embedding_model = None
-collection = None
+# temperature 0: always the most probable words, so the answers do not change
+# sometimes the model stops working with a long prompt, so we can try twice
+llm = ChatOllama(model=LLM_MODEL, temperature=0, seed=SEED, num_predict=250)
+llm = llm.with_retry(retry_if_exception_type=(ResponseError,), stop_after_attempt=2)
+
+# it is loaded only once, at the first question
+index = None
 
 
-# load the embedding model and the index
+# load the index
 def load_index():
-    global embedding_model, collection
-    if collection is None:
-        # the first time the index must be created
-        if not INDEX_DIR.exists():
-            build_index()
-        embedding_model = load_embedding_model()
-        collection = chromadb.PersistentClient(path=INDEX_DIR).get_collection(COLLECTION_NAME)
+    global index
+    if index is None:
+        loaded = open_index()
+        # the first time it is empty and must be created
+        if not loaded.get(limit=1)["ids"]:
+            loaded = build_index()
+        index = loaded
 
 
 # find the flowers of the question: the one of the image, and the ones named in the text
@@ -139,12 +143,9 @@ def wants_description(text):
 # find the k passages most similar to a text
 # where selects the passages to search in, for example only those of one class
 def search(text, k, where=None):
-    embedding = embedding_model.encode(text, normalize_embeddings=True)
-    result = collection.query(query_embeddings=[embedding], n_results=k, where=where)
-
     passages = []
-    for document, metadata, distance in zip(result["documents"][0], result["metadatas"][0], result["distances"][0]):
-        passages.append({"text": document, "similarity": round(1 - distance, 3), **metadata})
+    for document, distance in index.similarity_search_with_score(text, k, filter=where):
+        passages.append({"text": document.page_content, "similarity": round(1 - distance, 3), **document.metadata})
     return passages
 
 
@@ -188,20 +189,7 @@ def retrieve(question, predicted_class=None, k=TOP_K):
 
 # send a prompt to the LLM and return its answer
 def ask_llm(prompt):
-    request = {
-        "model": LLM_MODEL,
-        "messages": [{"role": "user", "content": prompt}],
-        "options": {"temperature": 0, "seed": SEED, "num_predict": 250},
-    }
-    try:
-        response = ollama.chat(**request)
-    except ollama.ResponseError as error:
-        # 500 = the model stopped working (rare, with long prompts)
-        # Ollama starts it again by itself, so we can try once more
-        if error.status_code != 500:
-            raise
-        response = ollama.chat(**request)
-    return response.message.content.strip()
+    return llm.invoke(prompt).content.strip()
 
 
 # answer a question, and return also the passages used for the answer

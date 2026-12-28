@@ -63,13 +63,14 @@ On the test set: accuracy 73.0%, macro F1 0.703, top-5 accuracy 88.6%.
 
 ## RAG (`rag.py`)
 
-Answers questions about the flowers, the dataset and the classifiers. It finds the useful passages in `knowledge_base/` and gives them to a small LLM (Gemma 3 1B), which runs on your computer with Ollama.
+Answers questions about the flowers, the dataset and the classifiers. It finds the useful passages in `knowledge_base/` and gives them to a small LLM. Both models run on your computer with Ollama: `all-minilm` for the embeddings and `gemma3:1b` for the answers. LangChain connects them to the Chroma index.
 
 Setup, only once: install [Ollama](https://ollama.com/download), open it, then
 
 ```bash
 pip install -r requirements.txt
-ollama pull gemma3:1b        # 815 MB
+ollama pull all-minilm       # 45 MB, for the search
+ollama pull gemma3:1b        # 815 MB, for the answers
 python build_index.py        # creates chroma_db/, run it again after every change in knowledge_base/
 ```
 
@@ -104,18 +105,18 @@ In 4 classes the photos show a different plant from the label: `watercress` (gar
 | Version | Passage found | Correct answers | Correct refusals |
 |---|---|---|---|
 | 1 passage for each flower | 74% | 63% | 8 of 8 |
-| **3 passages (used)** | 87% | **72%** | 8 of 8 |
-| 5 passages | 96% | 67% | 8 of 8 |
+| **3 passages (used)** | 87% | **74%** | 8 of 8 |
+| 5 passages | 96% | 70% | 8 of 8 |
 | LLM without documents | - | 17% | - |
 
 The `dev` questions were used to choose the prompts and the settings. The answers to the `test` questions also showed three errors, which we corrected, so the test is not completely independent. The 12 description questions were added later and used only at the end. All the answers are in `evaluation/`.
 
 Limits:
-- It works best with questions about one flower: 11 of 12 descriptions and 13 of 16 details are correct.
+- It works best with questions about one flower: 11 of 12 descriptions and 14 of 16 details are correct.
 - The LLM is small. Sometimes the right passage is found, but the answer is wrong or missing.
 - Comparisons are less reliable: 2 of 5 are correct.
 - Without the name of a flower it does not find small details, for example "Which flower is on the Austrian euro coins?": 0 of 4 are correct.
-- 7 of the 38 answers given in the test contain a wrong fact, for example "The spring crocus is taller than the garden phlox" (it is 10–15 cm, the garden phlox up to 120 cm). Always show the sources.
+- 7 of the 39 answers given in the test contain a wrong fact, for example "The spring crocus is taller than the garden phlox" (it is 10–15 cm, the garden phlox up to 120 cm). Always show the sources.
 
 ## Interfaces between components
 

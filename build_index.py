@@ -3,17 +3,17 @@
 from pathlib import Path
 import re
 
-import chromadb
 import pandas as pd
-from sentence_transformers import SentenceTransformer
+from langchain_chroma import Chroma
+from langchain_ollama import OllamaEmbeddings
 
 PROJECT_DIR = Path(__file__).resolve().parent
 KNOWLEDGE_DIR = PROJECT_DIR / "knowledge_base"
 INDEX_DIR = PROJECT_DIR / "chroma_db"
 COLLECTION_NAME = "flowers"
 
-# small model, fast also without a GPU (the same as in the RAG lab)
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+# all-MiniLM-L6-v2, the same model as in the RAG lab, but it runs in Ollama
+EMBEDDING_MODEL = "all-minilm"
 
 # the embedding model reads at most 256 tokens, the rest of a text is ignored
 # with 100 words we always stay below this limit
@@ -26,14 +26,16 @@ GENERAL = "general"
 NUMBERS = "Number of images"
 
 
-# load the embedding model
-def load_embedding_model():
-    # use the copy on this computer, so it works also without internet
-    try:
-        return SentenceTransformer(EMBEDDING_MODEL, device="cpu", local_files_only=True)
-    # the first time it must be downloaded (about 90 MB)
-    except OSError:
-        return SentenceTransformer(EMBEDDING_MODEL, device="cpu")
+# open the index, it is empty if it was never created
+# LangChain connects the two parts: Ollama makes the embeddings, Chroma saves them and searches
+def open_index():
+    return Chroma(
+        collection_name=COLLECTION_NAME,
+        embedding_function=OllamaEmbeddings(model=EMBEDDING_MODEL),
+        persist_directory=str(INDEX_DIR),
+        # cosine: the distance is 1 - cosine similarity
+        collection_configuration={"hnsw": {"space": "cosine"}},
+    )
 
 
 # split a text in chunks of about CHUNK_WORDS words, without cutting the sentences
@@ -127,27 +129,17 @@ def build_index():
     for file in sorted(KNOWLEDGE_DIR.glob("*.md")):
         chunks += read_document(file, plants)
 
-    # from text to vectors, normalized as in the RAG lab
-    texts = [chunk.pop("text") for chunk in chunks]
-    model = load_embedding_model()
-    embeddings = model.encode(texts, normalize_embeddings=True)
-
     # delete the old index, so removed documents do not stay in it
-    client = chromadb.PersistentClient(path=INDEX_DIR)
-    if COLLECTION_NAME in [collection.name for collection in client.list_collections()]:
-        client.delete_collection(COLLECTION_NAME)
+    index = open_index()
+    index.reset_collection()
 
-    # cosine: the distance is 1 - cosine similarity
-    collection = client.create_collection(COLLECTION_NAME, metadata={"hnsw:space": "cosine"})
-    collection.add(
-        ids=[str(i) for i in range(len(texts))],
-        documents=texts,
-        metadatas=chunks,
-        embeddings=embeddings,
-    )
-    return collection
+    # this also turns the texts into vectors
+    texts = [chunk.pop("text") for chunk in chunks]
+    ids = [str(i) for i in range(len(texts))]
+    index.add_texts(texts, metadatas=chunks, ids=ids)
+    return index
 
 
 if __name__ == "__main__":
-    collection = build_index()
-    print("Index ready:", collection.count(), "chunks")
+    index = build_index()
+    print("Index ready:", len(index.get()["ids"]), "chunks")
