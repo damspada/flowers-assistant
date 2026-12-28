@@ -97,6 +97,26 @@ for source in result["sources"]:
 
 In 4 classes the photos show a different plant from the label: `watercress` (garden nasturtium), `ball moss` (*Wallisia cyanea*), `pelargonium` (*Alyogyne huegelii*) and `orange dahlia` (*Tithonia rotundifolia*). Their documents are about the plant in the photos.
 
+### Results
+
+`python evaluate_rag.py test` asks 54 questions: 46 have the answer in the documents, 8 do not. An answer is correct if it contains the expected words.
+
+| Version | Passage found | Correct answers | Correct refusals |
+|---|---|---|---|
+| 1 passage for each flower | 74% | 63% | 8 of 8 |
+| **3 passages (used)** | 87% | **72%** | 8 of 8 |
+| 5 passages | 96% | 67% | 8 of 8 |
+| LLM without documents | - | 17% | - |
+
+The `dev` questions were used to choose the prompts and the settings. The answers to the `test` questions also showed three errors, which we corrected, so the test is not completely independent. The 12 description questions were added later and used only at the end. All the answers are in `evaluation/`.
+
+Limits:
+- It works best with questions about one flower: 11 of 12 descriptions and 13 of 16 details are correct.
+- The LLM is small. Sometimes the right passage is found, but the answer is wrong or missing.
+- Comparisons are less reliable: 2 of 5 are correct.
+- Without the name of a flower it does not find small details, for example "Which flower is on the Austrian euro coins?": 0 of 4 are correct.
+- 7 of the 38 answers given in the test contain a wrong fact, for example "The spring crocus is taller than the garden phlox" (it is 10–15 cm, the garden phlox up to 120 cm). Always show the sources.
+
 ## Interfaces between components
 
 - `classify_ml(image)`
