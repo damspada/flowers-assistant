@@ -1,11 +1,4 @@
 # RAG: answers questions about the flowers with the documents in knowledge_base/.
-# Ollama must be running, and the model must be downloaded: ollama pull gemma3:1b
-# How to use it:
-#   from rag import ask_rag
-#   result = ask_rag("Is it poisonous?", predicted_class="foxglove")
-#   print(result["answer"], result["sources"])
-# To try it from the terminal:
-#   python rag.py "Is it poisonous?" "foxglove"
 
 import re
 import sys

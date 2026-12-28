@@ -1,9 +1,6 @@
 # Creates the documents of the knowledge base: one file for each flower class.
-# Already done, no need to run it again (it takes about 10 minutes).
-#
 # The texts come from Wikipedia. The page of each class was chosen by hand,
 # looking at the photos of the class, and is saved in knowledge_base/classes.csv
-# To download a document again, delete its file and run this script.
 
 from pathlib import Path
 import re

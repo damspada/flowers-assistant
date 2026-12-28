@@ -1,7 +1,4 @@
 # Evaluates the RAG on the questions in evaluation/rag_questions.csv.
-# How to use it:
-#   python evaluate_rag.py dev     # questions used to choose the prompts, k and the threshold
-#   python evaluate_rag.py test    # questions only for the final results
 # The answers are saved in evaluation/, so we can read them and look for invented facts.
 
 from pathlib import Path

@@ -1,6 +1,4 @@
 # Creates the index of the knowledge base, in the folder chroma_db/.
-# Run it again after every change in knowledge_base/:
-#   python build_index.py
 
 from pathlib import Path
 import re
