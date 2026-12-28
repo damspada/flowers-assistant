@@ -61,14 +61,32 @@ On the test set: accuracy 73.0%, macro F1 0.703, top-5 accuracy 88.6%.
 
 `confidence` can be used to say when the model is not sure: above 0.75 it is right in 95% of the test images, below 0.25 only in 22%.
 
-## RAG: documents and index
+## RAG (`rag.py`)
 
-`knowledge_base/` has the documents where `ask_rag` will search: one for each flower, and two about the dataset and the classifiers. `build_index.py` divides them into short passages, turns the passages into vectors (embeddings) and saves them in a Chroma index.
+Answers questions about the flowers, the dataset and the classifiers. It finds the useful passages in `knowledge_base/` and gives them to a small LLM (Gemma 3 1B), which runs on your computer with Ollama.
+
+Setup, only once: install [Ollama](https://ollama.com/download), open it, then
 
 ```bash
 pip install -r requirements.txt
+ollama pull gemma3:1b        # 815 MB
 python build_index.py        # creates chroma_db/, run it again after every change in knowledge_base/
 ```
+
+```python
+from classify_dl import classify_dl
+from rag import ask_rag
+
+label = classify_dl(image)["label"]             # for example "foxglove", classify_ml works too
+result = ask_rag("Is it poisonous?", predicted_class=label)
+print(result["answer"])
+for source in result["sources"]:
+    print(source["class_name"], "-", source["section"], "-", source["source"])
+```
+
+- Without `predicted_class`, write the name of the flower in the question. The questions must be in English.
+- `sources` are the passages given to the LLM. Each one is a dictionary with `text`, `similarity`, `class_name`, `section` and `source` (a link or a file). Show them in the app under the answer: they are the information that supports it.
+- When the documents do not have the answer, `sources` is empty and `answer` says so.
 
 ### Knowledge base
 
