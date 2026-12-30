@@ -1,5 +1,5 @@
 # ML classifier: SVM with colour, texture and shape features.
-# It is trained in notebooks/02_baseline_ml.ipynb
+# It is trained in notebooks/train_svm.ipynb
 # How to use it:
 #   from classify_ml import classify_ml
 #   result = classify_ml("flower.jpg")

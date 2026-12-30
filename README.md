@@ -48,7 +48,7 @@ print(CLASS_NAMES[labels[0]])
 
 ## ML baseline (`classify_ml.py`)
 
-SVM with colour, texture and shape features. It uses the same crop as `preprocess`, without normalisation. Training and results are in `notebooks/02_baseline_ml.ipynb`.
+SVM with colour, texture and shape features. It uses the same crop as `preprocess`, without normalisation. Training and results are in `notebooks/train_svm.ipynb`.
 
 ```python
 from classify_ml import classify_ml
