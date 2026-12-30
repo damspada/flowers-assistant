@@ -1,0 +1,8 @@
+# red ginger
+
+Source: https://en.wikipedia.org/wiki/Alpinia_purpurata
+License: CC BY-SA 4.0, text from Wikipedia (revision 1389560843), shortened
+
+## Overview
+
+Alpinia purpurata, commonly referred to as red ginger, ostrich plume and pink cone ginger, is a ginger native to Maluku and the southwest Pacific islands. In typical ginger fashion, A. purpurata is a rhizomatous plant, spreading underground in a horizontal growth habit, sending feeder roots downwards into the substrate and sprouting leafy vertical stems from nodes located along the rhizome. As its common name implies, red ginger blooms with showy inflorescences on long, bright magenta- to red-hued bracts; while they appear to be a blossom, bracts are in fact modified leaves that contain the plant's actual flowers. Bracts are a common feature of many botanical genera (such as Euphorbia sp. or the Araceae family), having evolved to protect and resemble the flowers and appeal to pollinators. The actual flower "parts" (pollen, pistil, stamen, etc.) are located inside, often accessed by crawling insects like ants or beetles. Red ginger has several cultivars, such as A. purpurata 'Jungle King' and 'Jungle Queen'. The plant grows in many regions outside of its native southwest Pacific islands, including the countries and territories of Dominica, Grenada, Guadeloupe, Hawaii, Jamaica, Martinique, Puerto Rico, St. Lucia, St. Vincent, Suriname (where its Dutch name is bokkepoot, or "billy-goat's foot") and Trinidad and Tobago. It is also found in several Central American nations, including Belize and Panama. It is the national flower of Samoa, where it is locally called teuila.

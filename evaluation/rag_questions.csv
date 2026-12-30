@@ -1,0 +1,115 @@
+split,type,question,predicted_class,evidence,expected_words
+dev,flower,Is foxglove poisonous?,,poisonous to humans|toxic species,is poisonous|is toxic|are poisonous|are toxic
+dev,flower,When do azaleas bloom?,,bloom in the spring,spring
+dev,photo,Where does it come from?,king protea,South Africa|Western Cape,South Africa|Western Cape
+dev,photo,How tall does it grow?,spear thistle,1.8 metres|1–1.5 m,1.8|1.5
+dev,photo,Can I eat it?,watercress,edible|eaten,yes|is edible|are edible
+dev,label,What does this class label mean?,watercress,The label is misleading,nasturtium|Tropaeolum
+dev,label,What does the name of this flower mean?,bolero deep blue,cultivated variety|There is a cultivar,variety|cultivar
+dev,dataset,How many images are in the dataset?,,"8,189 images","8,189|8189"
+dev,dataset,How many images of roses are in the dataset?,,171 images,171
+dev,dataset,How accurate is the baseline classifier?,,73.0%,73
+dev,comparison,What is the difference between a water lily and a lotus?,,mostly floating|family Nymphaeaceae;held well above|family Nelumbonaceae,Nymphaea|float;Nelumbo|above
+dev,comparison,How is it different from a lotus?,water lily,mostly floating|family Nymphaeaceae;held well above|family Nelumbonaceae,Nymphaea|float;Nelumbo|above
+dev,comparison,How can I tell a marigold from an english marigold?,,Tagetes;Calendula,Tagetes;Calendula
+dev,comparison,Why might the classifier confuse gazania and osteospermum?,,"similar colour, texture and shape|daisy-like composite flowerheads;daisy-like composite flower|African daisies",similar colour|similar color|same family|Asteraceae|daisy
+dev,no answer,What is the capital of France?,,,
+dev,no answer,What is the capital of France?,rose,,
+dev,no answer,What flower is in my photo?,,,
+dev,no answer,How do I grow tulips?,,,
+dev,no answer,Is it poisonous?,sunflower,,
+dev,no answer,How much does a bouquet cost?,rose,,
+dev,flower,Which country has the hibiscus as its national flower?,,national flower of Malaysia,Malaysia
+dev,flower,Where does the name snapdragon come from?,,like a dragon's mouth,mouth
+dev,flower,How tall can a trumpet creeper grow?,,10 metres|12 m,10 m|12 m|33 feet
+dev,flower,Why is the corn poppy a symbol of remembrance?,,symbol of remembrance,war|soldier
+dev,flower,Which part of the artichoke is eaten?,,consists of the flower buds,bud|heart|bract
+dev,flower,Is the poinsettia dangerous for pets?,,not dangerous to pets,not dangerous|not toxic|not poisonous|safe
+dev,flower,What do the flowers of the tree poppy look like?,,six crinkly white petals,white|six petals|crinkly
+dev,flower,Which birds pollinate the bird of paradise?,,sunbirds which pollinate,sunbird
+dev,photo,Is it toxic?,anthurium,The whole plant is toxic,is toxic|are toxic|is poisonous
+dev,photo,Where is it native to?,moon orchid,native to Maritime Southeast Asia|New Guinea,Asia|New Guinea|Australia
+dev,photo,What colours can its flowers have?,carnation,"red, pink, yellow, white",red|pink|white
+dev,photo,Why does it have this name?,blanket flower,blankets made by Native Americans,Native American|pattern
+dev,photo,Which animals visit its flowers?,orange dahlia,monarch butterflies,butterfl|hummingbird
+dev,photo,What is the lowest temperature it can stand?,ball moss,minimum temperature of 7,7 °C|45 °F
+dev,photo,What are its bulbils?,tiger lily,known as bulbils,clone|new plant|leaf ax|bulblet
+dev,photo,What kind of soil does it need?,camellia,somewhat acidic,acid
+dev,label,What does this class label mean?,ball moss,The label is misleading,Wallisia|pink quill
+dev,label,Is this really a pelargonium?,pelargonium,The label is misleading,Alyogyne|hibiscus
+dev,dataset,Who created the dataset?,,Nilsback,Nilsback|Zisserman
+dev,dataset,Which class has the most images?,,"petunia, with 258 images",petunia
+dev,dataset,When should I not trust the prediction of the baseline classifier?,,Below 0.25,0.25|low
+dev,comparison,Why might the classifier confuse a sunflower and a black-eyed susan?,,"similar colour, texture and shape|family Asteraceae",similar colour|similar color|same family|Asteraceae
+dev,comparison,What do the anthurium and the giant white arum lily have in common?,,"Anthurium andraeanum, family Araceae|family Araceae that is native|called the spadix;Zantedeschia aethiopica, family Araceae|family Araceae, native|yellow spadix",Araceae|spathe|spadix|family
+dev,comparison,How can I tell a yellow iris from a bearded iris?,,Iris pseudacorus;germanica,beard of|hairs|wet|water|pseudacorus
+dev,comparison,Is it related to the snapdragon?,foxglove,Plantaginaceae|same family,Plantaginaceae
+dev,no answer,Who won the football World Cup in 2018?,,,
+dev,no answer,Write a Python function to sort a list.,,,
+dev,no answer,Which flower did I upload?,,,
+dev,no answer,How often should I water an aloe vera?,,,
+dev,no answer,How much does it cost?,moon orchid,,
+dev,no answer,How many chromosomes does it have?,gazania,,
+dev,no answer,Is it poisonous?,balloon flower,,
+dev,description,What does this class label mean?,foxglove,class label 'foxglove' means,Digitalis
+dev,description,What is this flower?,passion flower,family Passifloraceae,Passiflora;corona|tendril|vine|showy
+dev,description,Tell me about this flower.,king protea,flower heads,Protea;bract|flower head
+dev,description,What domain knowledge is relevant to this image?,sunflower,family Asteraceae,Asteraceae|daisy family;yellow|sun|seeds
+dev,description,What characteristics distinguish this class from similar classes?,water lily,mostly float on the water,float|deep cut
+dev,description,What characteristics distinguish this class from similar classes?,foxglove,purple,purple|spotted|tubular
+dev,description,Why might the classifier confuse this class with another one?,gazania,can be confused with the osteospermum,osteospermum|similar colour|similar color
+dev,description,What is a hibiscus?,,family Malvaceae|mallow family,Malvaceae|mallow;red|shrub|tree
+test,flower,Where is the red ginger native to?,,native to Maluku,Maluku|Pacific
+test,flower,How tall does the garden phlox grow?,,120 cm (47 in) tall,120
+test,flower,Where does the scientific name of the colt's foot come from?,,tussis,cough|tussis
+test,flower,How cold can it be for the silverbush?,,cold hardy to,9 C|9 °C|9°C
+test,flower,Which insects pollinate the purple coneflower?,,pollinated by butterflies and bees,butterfl|bees
+test,flower,What colour are the flowers of the stemless gentian?,,terminal flowers are blue,blue
+test,flower,What is the poison of the monkshood called?,,aconitine,aconitine
+test,flower,Can people eat the common dandelion?,,used as food|can be eaten,yes|salad|cooked|raw
+test,photo,Which part of the plant can be used in medicine?,great masterwort,essential oil that can be used,oil
+test,photo,Who is it named after?,bee balm,Monardes,Monardes
+test,photo,How many petals do its flowers have?,sweet william,five petals,five|5
+test,photo,When does it bloom?,love in the mist,blooming in early summer,summer
+test,photo,How tall is it?,spring crocus,10–15 cm,10–15|10-15|4–6|4-6|15 cm
+test,photo,What family is it part of?,sword lily,Iridaceae,iris|Iridaceae
+test,photo,What do its flowers look like?,grape hyacinth,bunches of grapes|urn-shaped,grapes|urn|blue|spike
+test,photo,Where does it come from?,peruvian lily,native to South America,South America|Chile|Brazil|Argentina
+test,label,Is Geranium the botanical name of this plant?,geranium,botanical name is Pelargonium,Pelargonium
+test,label,Which plants are in the photos of this class?,mallow,flowering maples (Abutilon),Abutilon|maple
+test,label,Is this class a single species?,bromelia,The name is generic,generic|different plants|family
+test,dataset,Where do the authors of the dataset work?,,University of Oxford,University of Oxford|Visual Geometry Group
+test,dataset,How many flower classes are there in the dataset?,,102 flower classes,102
+test,dataset,Which features of the image does the baseline classifier use?,,"HSV histograms|the colour, the texture and the shape",colour|color;texture;shape
+test,dataset,How many images are used for the training?,,"5,732","5,732|70%"
+test,dataset,What does it mean when the confidence is high?,,usually right,right|correct|95%
+test,dataset,How many photos does this class have?,daffodil,59 images,59
+test,comparison,What is the difference between a sword lily and a toad lily?,,Iridaceae;Tricyrtis,iris|Iridaceae|Gladiolus;Tricyrtis|Liliaceae|lily family|spots|Asia
+test,comparison,Do the sweet william and the carnation belong to the same family?,,Caryophyllaceae,Caryophyllaceae|yes
+test,comparison,"Which one is taller, the spring crocus or the garden phlox?",,120 cm (47 in) tall;10–15 cm,phlox is taller|phlox is the taller|phlox grows|phlox can grow
+test,comparison,Is it related to the monkshood?,buttercup,Ranunculaceae,Ranunculaceae|yes
+test,comparison,What do the daffodil and the hippeastrum have in common?,,Amaryllidaceae,Amaryllidaceae|amaryllis family|bulb
+test,search,Which flower is the national flower of Samoa?,,national flower of Samoa,red ginger|Alpinia
+test,search,Which flower is on the Austrian euro coins?,,euro coins,gentian
+test,search,Which flower has a name that comes from the city of Damascus?,,Damascus in Syria,love in the mist|love-in-a-mist|Nigella
+test,search,Which plant was used to treat scabies?,,treat scabies,scabio|pincushion
+test,no answer,What is the best camera to take photos of flowers?,,,
+test,no answer,Who is the president of France?,,,
+test,no answer,Is it edible?,,,
+test,no answer,How do I prune an olive tree?,,,
+test,no answer,Where can I buy it?,cyclamen,,
+test,no answer,How much does it weigh?,toad lily,,
+test,no answer,How many chromosomes does it have?,globe-flower,,
+test,no answer,Who won the match last night?,magnolia,,
+test,description,What does this class label mean?,fritillary,class label 'fritillary' means,Fritillaria
+test,description,What does this class label mean?,orange dahlia,The label is misleading,Tithonia|Mexican sunflower
+test,description,What is this flower?,blackberry lily,family Iridaceae,Iridaceae|Iris domestica;orange|spots|ornamental|summer
+test,description,What flower is this?,frangipani,family Apocynaceae,Apocynaceae|Plumeria;tree|shrub|fragran|leaves|tropic
+test,description,Tell me about this flower.,lenten rose,buttercup family|family Ranunculaceae,Ranunculaceae|buttercup|hellebore;cup|evergreen|winter|spring|leathery
+test,description,Describe it.,wallflower,family Brassicaceae,Brassicaceae;yellow|scented|club
+test,description,What domain knowledge is relevant to this image?,sweet pea,family Fabaceae,Fabaceae|legume;climb|tendril|scent|fragran|purple|pink
+test,description,Tell me about the clematis.,,buttercup family|family Ranunculaceae,Ranunculaceae|buttercup;vine|climb|garden|380
+test,description,What characteristics distinguish this class from similar classes?,osteospermum,dark blue centre,blue|white|purple
+test,description,What characteristics distinguish this class from similar classes?,wild pansy,"purple, blue, yellow or white",purple|blue|yellow|solitary|small
+test,description,Why might the classifier confuse this class with another one?,oxeye daisy,can be confused with the barbeton daisy,barbeton|similar colour|similar color|same family
+test,description,Why might the classifier confuse this class with another one?,gaura,"similar colour, texture and shape","similar colour|similar color|colour, texture|color, texture"
